@@ -26,7 +26,7 @@
   
   
   
-  <meta name="theme-color" content="#8e191d">
+  <meta name="theme-color" content="#1c1b24">
   
 
   
@@ -66,7 +66,8 @@
   <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,700%7cRoboto:400,400italic,700%7cRoboto&#43;Mono">
   
 
-  <link rel="stylesheet" href="/styles.css">
+  <script src="/js/theme.js?v=6"></script>
+  <link rel="stylesheet" href="/styles.css?v=5">
   
 
   
@@ -74,8 +75,6 @@
   
 
   
-  <link rel="alternate" href="/index.xml" type="application/rss+xml" title="Emil Bakkensen Johansen">
-  <link rel="feed" href="/index.xml" type="application/rss+xml" title="Emil Bakkensen Johansen">
   
 
   <link rel="manifest" href="/site.webmanifest">
@@ -109,6 +108,7 @@
 
 <nav class="navbar navbar-default navbar-fixed-top" id="navbar-main">
   <div class="container">
+    <button type="button" id="theme-toggle" aria-label="Switch to light theme" hidden><i class="fa fa-sun-o" aria-hidden="true"></i></button>
 
     
     <div class="navbar-header">
@@ -130,105 +130,13 @@
       
       
       <ul class="nav navbar-nav navbar-right">
-        
-
-        
-        
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
-          <a href="/#about">
-            
-            <span>Home</span>
-            
-          </a>
-        </li>
-
-        
-        
-
-        
-        
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
-          <a href="/#publications">
-            
-            <span>Publications</span>
-            
-          </a>
-        </li>
-
-        
-        
-
-        
-        
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
-          <a href="/#teaching">
-            
-            <span>Teaching</span>
-            
-          </a>
-        </li>
-
-        
-        
-
-        
-        
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
-          <a href="/#posts">
-            
-            <span>Posts</span>
-            
-          </a>
-        </li>
-
-        
-        
-
-        
-        
-        
-        
-        
-          
-        
-
-        <li class="nav-item">
-          <a href="/#contact">
-            
-            <span>Contact</span>
-            
-          </a>
-        </li>
-
-        
-        
-      
-
-      
+        <li class="nav-item"><a href="/#about"><span>Home</span></a></li>
+        <li class="nav-item"><a href="/#projects"><span>Projects</span></a></li>
+        <li class="nav-item"><a href="/#publications"><span>Research</span></a></li>
+        <li class="nav-item"><a href="/#news"><span>News</span></a></li>
+        <li class="nav-item"><a href="/#conferences"><span>Talks</span></a></li>
+        <li class="nav-item"><a href="/#teaching"><span>Teaching</span></a></li>
+        <li class="nav-item"><a href="/#contact"><span>Contact</span></a></li>
       </ul>
 
     </div>
@@ -239,7 +147,7 @@
 
   <h1>Page not found</h1>
 
-  <p>Whoops! Nothing to find here.</p>
+  <p>This is not the page you are looking for. It may have been lost during imitation, along with 25% of the named entities. <a href="/">Back to the original</a>.</p>
 
 <footer class="site-footer">
   <div class="container">
@@ -337,26 +245,10 @@
 
     
     
-    <script>
-      const search_index_filename = "/search.json";
-      const i18n = {
-        'placeholder': "Search...",
-        'no_results': "No results found"
-      };
-      const content_type = {
-        'post': "Posts",
-        'project': "Projects",
-        'publication' : "Publications",
-        'talk' : "Talks"
-        };
-    </script>
     
 
     
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
-    <script src="/js/search.js"></script>
     
 
     
