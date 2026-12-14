@@ -36,14 +36,12 @@
     if (canvas.width !== Math.round(w * ratio)) { canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); }
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    var light = document.documentElement.classList.contains('light-theme'), scale = h / 2, k = count();
+    var css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--ink'), ground = css.getPropertyValue('--ground'), scale = h / 2, k = count();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = ink;
     pos.forEach(function (p, i) {
       var x = w / 2 + p[0] * scale, y = h / 2 + p[1] * scale;
-      ctx.globalAlpha = .85;
-      ctx.beginPath();
-      if (i < k) { ctx.fillStyle = light ? '#660bf8' : '#b49bff'; ctx.rect(x - 5, y - 5, 10, 10); }
-      else { ctx.fillStyle = light ? '#6b7280' : '#c9c6d3'; ctx.arc(x, y, 5, 0, 6.2832); }
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 6.2832);
+      ctx.fillStyle = i < k ? ink : ground; ctx.fill(); ctx.stroke();
     });
     ctx.globalAlpha = 1;
   }

@@ -1,136 +1,38 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJ3HDTH7J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-JZJ3HDTH7J');
-</script>
-
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="description" content="What happens to news diversity when AI agents rewrite existing articles? A simulation study of the Danish news ecosystem.">
-  <meta name="theme-color" content="#1c1b24">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,700%7cRoboto:400,400italic,700%7cRoboto+Mono">
-  <script src="/js/theme.js?v=6"></script>
-  <link rel="stylesheet" href="/styles.css?v=8">
-
-  <link rel="canonical" href="/project/ai-imitation-news/">
-  <link rel="icon" type="image/png" href="/img/icon.png">
-  <link rel="apple-touch-icon" type="image/png" href="/img/icon-192.png">
-
-  <meta property="og:site_name" content="Emil Bakkensen Johansen">
-  <meta property="og:url" content="/project/ai-imitation-news/">
-  <meta property="og:title" content="AI imitation in the news | Emil Bakkensen Johansen">
-  <meta property="og:description" content="What happens to news diversity when AI agents rewrite existing articles? A simulation study of the Danish news ecosystem.">
-  <meta property="og:image" content="https://emilbakke.github.io/img/tweetcard.jpg">
-  <meta property="og:locale" content="en-us">
-  <meta property="twitter:card" content="summary_large_image">
-
-  <title>AI imitation in the news | Emil Bakkensen Johansen</title>
-
-  <style>
-    .article-style h2 { margin-top: 2.2rem; }
-    .article-style h3 { margin-top: 1.5rem; }
-    .article-style ul { margin-bottom: 1.2rem; }
-    .article-style p, .article-style li { line-height: 1.72; }
-    .inline-ui-preview {
-      margin: 1.4rem auto 1.6rem;
-      max-width: 520px;
-      text-align: center;
-    }
-    .inline-ui-preview img {
-      width: 100%;
-      height: auto;
-      border: 1px solid #d9e1ea;
-      border-radius: 8px;
-      box-shadow: 0 8px 22px rgba(33, 44, 63, 0.08);
-    }
-    .inline-ui-preview figcaption {
-      margin-top: 0.55rem;
-      font-size: 0.9rem;
-      color: #667085;
-    }
-    .tech-note {
-      display: inline-block;
-      font-size: 0.95rem;
-      color: #54606e;
-      background: #f6f8fb;
-      border: 1px solid #d7dee8;
-      border-radius: 6px;
-      padding: 0.45rem 0.8rem;
-      margin-bottom: 1rem;
-    }
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin: 1.25rem 0 1.5rem;
-    }
-    .stack-card {
-      border: 1px solid #d9e1ea;
-      border-radius: 8px;
-      padding: 1rem 1.1rem;
-      background: #fafbfd;
-    }
-    .stack-card h3 {
-      margin-top: 0;
-      margin-bottom: 0.35rem;
-      font-size: 1.05rem;
-    }
-    .stack-card p {
-      margin-bottom: 0;
-      color: #54606e;
-    }
-    .article-banner { object-position: center 40%; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI imitation in the news | Emil Bakkensen Johansen</title>
+<meta name="description" content="What happens to news diversity when AI agents rewrite existing articles? A simulation study of the Danish news ecosystem.">
+<link rel="canonical" href="https://emilbakke.github.io/project/ai-imitation-news/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emil Bakkensen Johansen">
+<meta property="og:title" content="AI imitation in the news | Emil Bakkensen Johansen">
+<meta property="og:description" content="What happens to news diversity when AI agents rewrite existing articles? A simulation study of the Danish news ecosystem.">
+<meta property="og:url" content="https://emilbakke.github.io/project/ai-imitation-news/">
+<meta property="og:image" content="https://emilbakke.github.io/img/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14163c">
+<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=1">
+<script src="/js/site.js?v=1"></script>
 </head>
-<body id="top">
-
-<nav class="navbar navbar-default navbar-fixed-top" id="navbar-main">
-  <div class="container">
-    <button type="button" id="theme-toggle" aria-label="Switch to light theme" hidden><i class="fa fa-sun-o" aria-hidden="true"></i></button>
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <a class="navbar-brand" href="/">Emil Bakkensen Johansen</a>
-    </div>
-    <div class="collapse navbar-collapse">
-      <ul class="nav navbar-nav navbar-right">
-        <li class="nav-item"><a href="/#about"><span>Home</span></a></li>
-        <li class="nav-item"><a href="/#projects"><span>Projects</span></a></li>
-        <li class="nav-item"><a href="/#publications"><span>Research</span></a></li>
-        <li class="nav-item"><a href="/#news"><span>News</span></a></li>
-        <li class="nav-item"><a href="/#conferences"><span>Talks</span></a></li>
-        <li class="nav-item"><a href="/#teaching"><span>Teaching</span></a></li>
-        <li class="nav-item"><a href="/#contact"><span>Contact</span></a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<article class="article article-project" itemscope itemtype="http://schema.org/Article">
-  <div class="article-container">
-    <div class="pub-title">
-      <h1 itemprop="name">AI imitation in the news</h1>
-    </div>
-
-    <div class="article-style" itemprop="articleBody">
-
-      <p>What happens to the news when AI agents start rewriting what others have already published? With <a href="https://oliverbaumann.github.io/" target="_blank" rel="noopener">Oliver Baumann</a>, I simulate AI agents entering the Danish news ecosystem to find out whether they make coverage more alike or more varied.</p>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><a class="me" href="/"><span class="long">Emil Bakkensen Johansen</span><span class="short">Home</span></a><a href="/#projects">Projects</a><a href="/#research">Research</a><a href="/#talks">Talks</a><a href="/#news">News</a><a href="/#teaching">Teaching</a><a href="/#contact">Contact</a><a href="/files/emilbakke_cv.pdf">CV</a><button id="theme">Light</button></nav>
+<main>
+<header class="top"><h1>AI imitation in the news</h1><svg viewBox="0 0 320 190" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><defs><marker id="a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 8 4 0 8z" fill="currentColor" stroke="none"/></marker></defs><path d="M122.4 16.7L171.7 84.5" marker-end="url(#a)"/><path d="M150.6 155.2L169.5 73.6" marker-end="url(#a)"/><path d="M131.2 169.3L158.4 52.4" marker-end="url(#a)"/><path d="M84.9 178.7L159.0 139.5" marker-end="url(#a)"/><path d="M61.6 173.3L21.2 60.3" marker-end="url(#a)"/><path d="M12.9 123.3L169.0 91.6" marker-end="url(#a)"/><path d="M10.2 76.0L103.8 172.3" marker-end="url(#a)"/><path d="M52.8 20.7L25.6 137.6" marker-end="url(#a)"/><circle cx="122.4" cy="16.7" r="5" fill="currentColor"/><circle cx="143.3" cy="28.5" r="5" fill="var(--ground)"/><circle cx="159.9" cy="45.6" r="5" fill="var(--ground)"/><circle cx="171.1" cy="66.7" r="5" fill="var(--ground)"/><circle cx="175.9" cy="90.2" r="5" fill="var(--ground)"/><circle cx="173.8" cy="114.0" r="5" fill="var(--ground)"/><circle cx="165.2" cy="136.3" r="5" fill="var(--ground)"/><circle cx="150.6" cy="155.2" r="5" fill="currentColor"/><circle cx="131.2" cy="169.3" r="5" fill="currentColor"/><circle cx="108.7" cy="177.3" r="5" fill="var(--ground)"/><circle cx="84.9" cy="178.7" r="5" fill="currentColor"/><circle cx="61.6" cy="173.3" r="5" fill="currentColor"/><circle cx="40.7" cy="161.5" r="5" fill="var(--ground)"/><circle cx="24.1" cy="144.4" r="5" fill="var(--ground)"/><circle cx="12.9" cy="123.3" r="5" fill="currentColor"/><circle cx="8.1" cy="99.8" r="5" fill="var(--ground)"/><circle cx="10.2" cy="76.0" r="5" fill="currentColor"/><circle cx="18.8" cy="53.7" r="5" fill="var(--ground)"/><circle cx="33.4" cy="34.8" r="5" fill="var(--ground)"/><circle cx="52.8" cy="20.7" r="5" fill="currentColor"/><circle cx="75.3" cy="12.7" r="5" fill="var(--ground)"/><circle cx="99.1" cy="11.3" r="5" fill="var(--ground)"/><path d="M275.3 42.8L247.8 143.5" marker-end="url(#a)"/><path d="M294.8 55.6L249.2 144.0" marker-end="url(#a)"/><path d="M310.9 98.2L207.9 81.4" marker-end="url(#a)"/><path d="M269.3 149.2L205.5 107.4" marker-end="url(#a)"/><path d="M207.9 125.3L301.1 78.3" marker-end="url(#a)"/><path d="M211.6 59.6L298.9 116.8" marker-end="url(#a)"/><circle cx="275.3" cy="42.8" r="5" fill="currentColor"/><circle cx="294.8" cy="55.6" r="5" fill="currentColor"/><circle cx="307.4" cy="75.2" r="5" fill="var(--ground)"/><circle cx="310.9" cy="98.2" r="5" fill="currentColor"/><circle cx="304.8" cy="120.6" r="5" fill="var(--ground)"/><circle cx="290.1" cy="138.7" r="5" fill="var(--ground)"/><circle cx="269.3" cy="149.2" r="5" fill="currentColor"/><circle cx="246.0" cy="150.3" r="5" fill="var(--ground)"/><circle cx="224.3" cy="141.8" r="5" fill="var(--ground)"/><circle cx="207.9" cy="125.3" r="5" fill="currentColor"/><circle cx="199.7" cy="103.5" r="5" fill="var(--ground)"/><circle cx="201.0" cy="80.3" r="5" fill="var(--ground)"/><circle cx="211.6" cy="59.6" r="5" fill="currentColor"/><circle cx="229.8" cy="45.0" r="5" fill="var(--ground)"/><circle cx="252.3" cy="39.1" r="5" fill="var(--ground)"/></svg></header>
+<div class="reading">
+<nav class="toc" aria-label="On this page"><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#what-we-find">What we find</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#what-it-does-not-show">What it does not show</a></li><li><a href="#read-more">Read more</a></li></ul></nav>
+<article>
+<p>What happens to the news when AI agents start rewriting what others have already published? With <a href="https://oliverbaumann.github.io/" target="_blank" rel="noopener">Oliver Baumann</a>, I simulate AI agents entering the Danish news ecosystem to find out whether they make coverage more alike or more varied.</p>
 
       <div class="stack-grid">
         <div class="stack-card">
@@ -147,7 +49,7 @@
         </div>
       </div>
 
-      <h2>How it works</h2>
+      <h2 id="how-it-works">How it works</h2>
       <p>We build parallel versions of the Danish news ecosystem. In each, some human-written articles are replaced by AI rewrites of one or two other articles on the same topic. We then use text embeddings to measure how similar the articles within each topic are, and compare the result with the original, human-written news.</p>
       <p>We do this in two settings: the news as it was, where shared news agency content makes coverage fairly alike, and a more varied version without articles that rely on the news agency.</p>
 
@@ -156,20 +58,20 @@
         <figcaption><strong>The simulated worlds.</strong> Each circle of dots is a news topic. Red dots are human-written articles and purple dots are AI-written ones, with arrows pointing to the articles they imitate. In (a) all articles are written by humans, in (b) each AI article rewrites one other article, and in (c) it combines two.</figcaption>
       </figure>
 
-      <h2>What we find</h2>
+      <h2 id="what-we-find">What we find</h2>
       <ul>
         <li><strong>The effect depends on the existing coverage.</strong> With the same instructions, rewriting single articles makes coverage more diverse where it was already alike, but less diverse where it was varied.</li>
         <li><strong>Instructions matter.</strong> How strongly AI changes the coverage depends on what it is asked to do. Asking for only minimal edits changes very little in the news as it was.</li>
         <li><strong>More diverse does not mean more informative.</strong> When DeepSeek-V3.2 and journalists adapted the same news agency articles, the AI left out 25% of the named entities, such as people, places and organizations. The journalists left out 12%.</li>
       </ul>
 
-      <h2>Try it yourself</h2>
+      <h2 id="try-it-yourself">Try it yourself</h2>
       <p>Why can the same kind of rewriting have opposite effects? Pick a starting point or draw a random new topic, then drag the slider to let AI replace more of the articles. Articles that are close together are similar.</p>
       <div class="toy" id="imitation-toy" hidden>
         <div class="toy-controls">
-          <button type="button" class="btn btn-primary btn-outline btn-sm" data-setting="similar" aria-pressed="true">Similar coverage</button>
-          <button type="button" class="btn btn-primary btn-outline btn-sm" data-setting="varied" aria-pressed="false">Varied coverage</button>
-          <button type="button" class="btn btn-primary btn-outline btn-sm" data-new>Random new topic</button>
+          <button type="button" class="choice" data-setting="similar" aria-pressed="true">Similar coverage</button>
+          <button type="button" class="choice" data-setting="varied" aria-pressed="false">Varied coverage</button>
+          <button type="button" class="choice" data-new>Random new topic</button>
         </div>
         <canvas role="img" aria-label="Dots representing human-written and AI-rewritten articles on one news topic"></canvas>
         <p class="toy-legend"><span class="toy-key"></span>Human-written <span class="toy-key ai"></span>AI-rewritten</p>
@@ -180,24 +82,18 @@
       </div>
       <noscript><p>The interactive illustration needs JavaScript.</p></noscript>
 
-      <h2>What it does not show</h2>
+      <h2 id="what-it-does-not-show">What it does not show</h2>
       <p>These are simulations of plausible scenarios, not predictions. The agents pick articles to imitate at random within a topic, which real newsrooms do not. We also measure how articles differ, not whether those differences are good or bad for readers.</p>
 
-      <h2>Read more</h2>
+      <h2 id="read-more">Read more</h2>
       <p><strong>Johansen, E. B.</strong>, &amp; Baumann, O. <a href="https://arxiv.org/abs/2503.16021" target="_blank" rel="noopener">AI-driven imitation can increase semantic diversity in news while omitting source information</a>. <em>arXiv</em> preprint.</p>
-
-    </div>
-  </div>
 </article>
-
-<footer class="site-footer">
-  <div class="container">
-    <p class="powered-by">Published on <a href="https://emilbakke.github.io/">emilbakke.github.io</a></p>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js" crossorigin="anonymous"></script>
-<script src="/js/imitation-toy.js?v=6"></script>
+</div>
+<section><h2>Other projects</h2><ul class="projects two"><li><a class="go" href="/project/ai-valgchat-fv26/"><svg viewBox="0 0 320 190" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="199" y="8" width="120" height="24" rx="7"/><rect x="1" y="38" width="210" height="40" rx="7" fill="currentColor"/><rect x="235" y="84" width="84" height="24" rx="7"/><rect x="1" y="114" width="168" height="24" rx="7" fill="currentColor"/><rect x="179" y="144" width="140" height="24" rx="7"/><rect x="1" y="174" width="60" height="14" rx="7" fill="currentColor"/></svg><h3>AI ValgChat FV26</h3></a></li><li><a class="go" href="/project/short-video-platform/"><svg viewBox="0 0 320 190" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.0" y="46" width="33" height="98" rx="5"/><rect x="5.0" y="108.5" width="25" height="31.5" rx="1.5" fill="currentColor" stroke="none"/><rect x="41.2" y="46" width="33" height="98" rx="5"/><rect x="45.2" y="59.0" width="25" height="81.0" rx="1.5" fill="currentColor" stroke="none"/><rect x="81.4" y="46" width="33" height="98" rx="5"/><rect x="85.4" y="129.2" width="25" height="10.8" rx="1.5" fill="currentColor" stroke="none"/><rect x="121.6" y="46" width="33" height="98" rx="5"/><rect x="125.6" y="122.0" width="25" height="18.0" rx="1.5" fill="currentColor" stroke="none"/><rect x="161.8" y="46" width="33" height="98" rx="5"/><rect x="165.8" y="134.6" width="25" height="5.4" rx="1.5" fill="currentColor" stroke="none"/><rect x="202.0" y="46" width="33" height="98" rx="5"/><rect x="206.0" y="84.2" width="25" height="55.8" rx="1.5" fill="currentColor" stroke="none"/><rect x="242.2" y="46" width="33" height="98" rx="5"/><rect x="246.2" y="131.0" width="25" height="9.0" rx="1.5" fill="currentColor" stroke="none"/><rect x="282.4" y="46" width="33" height="98" rx="5"/><rect x="286.4" y="113.0" width="25" height="27.0" rx="1.5" fill="currentColor" stroke="none"/></svg><h3>Short-video experiment platform</h3></a></li></ul></section>
+</main>
+</div>
+<footer id="contact"><div class="wrap"><div><a class="mail" href="mailto:emilbj@sam.sdu.dk">emilbj@sam.sdu.dk</a><p><a href="tel:+4530253768">+45 30 25 37 68</a><br>Digital Democracy Centre, University of Southern Denmark<br>Campusvej 55, DK-5230 Odense M</p></div>
+<div class="links"><a href="https://scholar.google.com/citations?user=smGogVgAAAAJ&hl">Google Scholar</a><a href="https://github.com/emilbakke">GitHub</a><a href="https://orcid.org/0000-0001-6888-0970">ORCID</a><a href="https://bsky.app/profile/emilbakke.bsky.social">Bluesky</a><a href="https://www.linkedin.com/in/emilbakkensenjohansen/">LinkedIn</a></div></div></footer>
+<script src="/js/toy.js?v=1"></script>
 </body>
 </html>
