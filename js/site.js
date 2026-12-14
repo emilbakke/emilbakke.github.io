@@ -41,7 +41,7 @@
 
     var buttons = document.querySelectorAll('[data-bib]'), bib = {};
     if (!buttons.length) return;
-    fetch('/files/publications.bib').then(function (r) { return r.text(); }).then(function (text) {
+    fetch('/files/publications.bib?v=2').then(function (r) { return r.text(); }).then(function (text) {
       text.trim().split(/\n\s*\n(?=@)/).forEach(function (e) { bib[e.match(/\{([^,]+),/)[1]] = e; });
     });
     buttons.forEach(function (b) {
