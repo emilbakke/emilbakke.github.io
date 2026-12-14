@@ -1875,3 +1875,15 @@ html:not(.light-theme) .toy input[type=range] { accent-color: #b49bff; }
 html:not(.light-theme) .toy .btn[aria-pressed=true] { color: #15141b !important; background: #b49bff !important; }
 html:not(.light-theme) .toy-key { background: #c9c6d3; }
 html:not(.light-theme) .toy-key.ai { background: #b49bff; }
+
+.bluesky-icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -.125em; }
+
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+  #profile .big-icon { font-size: 1.2rem; }
+  #profile .network-icon li { margin-right: 6px; }
+}
+
+.paper-figure { margin: 1.5rem 0 2rem; }
+.paper-figure a { display: block; padding: 1rem; background: #fff; border: 1px solid rgba(128,128,128,.35); border-radius: 8px; }
+.paper-figure img { display: block; width: 100%; height: auto; margin: 0; }
+.paper-figure figcaption { margin-top: .6rem; font-size: .9rem; line-height: 1.55; }

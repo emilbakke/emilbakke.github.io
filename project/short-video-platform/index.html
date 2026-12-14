@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,700%7cRoboto:400,400italic,700%7cRoboto+Mono">
   <script src="/js/theme.js?v=6"></script>
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=8">
 
   <link rel="canonical" href="/project/short-video-platform/">
   <link rel="icon" type="image/png" href="/img/icon.png">
@@ -35,8 +35,6 @@
   <meta property="og:image" content="https://emilbakke.github.io/img/tweetcard.jpg">
   <meta property="og:locale" content="en-us">
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:site" content="@emilbakke">
-  <meta property="twitter:creator" content="@emilbakke">
 
   <title>Short-video experiment platform | Emil Bakkensen Johansen</title>
 
@@ -162,6 +160,11 @@
       <p>In a short-video feed, you do not choose a video before it plays. The platform decides what comes next, and your main choice is whether to keep watching or swipe on. Choosing what to see has become a matter of how long you stay.</p>
       <p>That is difficult to study with existing methods. Survey experiments usually make people watch a whole video, which removes the swiping. Data from real platforms show what people do, but not why they were shown those videos in the first place. Working directly with the platforms can solve both problems, but few researchers get that access.</p>
       <p>With our own platform, we decide and randomize what is served, and can follow each step separately: what people are assigned, what appears on their screen, how long they watch, what they notice, and what they think afterwards. A video that was served was not necessarily watched, and one that was watched did not necessarily change anyone’s mind.</p>
+
+      <figure class="paper-figure">
+        <a href="/img/figures/exposure-chain.svg" target="_blank" rel="noopener"><img src="/img/figures/exposure-chain.svg" width="518" height="173" loading="lazy" alt="Diagram of five steps: assigned, served, watched, perceived and attitudes, with how each is measured"></a>
+        <figcaption><strong>From feed to attitudes.</strong> The platform decides what is assigned and served, and the user decides how long to watch. The bottom row shows how we measured each step in our experiment on manosphere content.</figcaption>
+      </figure>
 
       <h2>How an experiment works</h2>
       <ol>

@@ -14,7 +14,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="description" content="Public technical overview of AI ValgChat FV26, a Danish election chatbot built for dialogue-based political information and voting advice.">
+  <meta name="description" content="How people used AI ValgChat FV26, an open-source chatbot for the 2026 Danish parliamentary election, and how it worked.">
   <meta name="theme-color" content="#1c1b24">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css" crossorigin="anonymous">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,700%7cRoboto:400,400italic,700%7cRoboto+Mono">
   <script src="/js/theme.js?v=6"></script>
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=8">
 
   <link rel="canonical" href="/project/ai-valgchat-fv26/">
   <link rel="icon" type="image/png" href="/img/icon.png">
@@ -31,12 +31,10 @@
   <meta property="og:site_name" content="Emil Bakkensen Johansen">
   <meta property="og:url" content="/project/ai-valgchat-fv26/">
   <meta property="og:title" content="AI ValgChat FV26 | Emil Bakkensen Johansen">
-  <meta property="og:description" content="Public technical overview of AI ValgChat FV26.">
-  <meta property="og:image" content="/img/headers/bubbles-wide.jpg">
+  <meta property="og:description" content="How people used AI ValgChat FV26, an open-source chatbot for the 2026 Danish parliamentary election, and how it worked.">
+  <meta property="og:image" content="https://emilbakke.github.io/img/tweetcard.jpg">
   <meta property="og:locale" content="en-us">
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:site" content="@emilbakke">
-  <meta property="twitter:creator" content="@emilbakke">
 
   <title>AI ValgChat FV26 | Emil Bakkensen Johansen</title>
 
@@ -132,35 +130,68 @@
 
     <div class="article-style" itemprop="articleBody">
 
-      <p><strong><a href="https://app-ddc-fv26.cloud.sdu.dk/" target="_blank" rel="noopener">AI ValgChat FV26</a></strong> is a Danish election chatbot designed to help users explore party positions, compare parties on political issues, ask factual questions, and have dialogue-based conversations about which parties may best match their priorities.</p>
+      <p><strong>AI ValgChat FV26</strong> was a chatbot for the 2026 Danish parliamentary election. People could use it to explore party positions, compare parties, ask factual questions, and talk through which parties best matched their priorities.</p>
 
-      <p>The system is both a public-facing tool and a research instrument. One core goal is to study how people actually use conversational AI in a democratic context, including where such systems are useful and where they fail.</p>
+      <p>It was both a public tool and a research instrument, built to study how people actually use conversational AI in an election. It was open to everyone from 17 March until election day on 24 March 2026 and is no longer running. The code is available on <a href="https://github.com/emilbakke/AIValgChatFV26" target="_blank" rel="noopener">GitHub</a>.</p>
 
       <figure class="inline-ui-preview">
         <img src="/img/valgchat_ui.png" alt="AI ValgChat FV26 user interface preview">
         <figcaption>Interface preview of AI ValgChat FV26.</figcaption>
       </figure>
 
+      <h2>What happened</h2>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3>8 days</h3>
+          <p>online, in the final week of the campaign.</p>
+        </div>
+        <div class="stack-card">
+          <h3>1,000+ conversations</h3>
+          <p>with around 5,000 messages from users.</p>
+        </div>
+        <div class="stack-card">
+          <h3>1 in 10 messages</h3>
+          <p>asked directly for voting advice.</p>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>People shared their priorities more often than they asked who to vote for.</strong> More than a third of the messages explained what the user cared about. About a fifth asked for facts.</li>
+        <li><strong>They asked about the issues.</strong> Common topics included healthcare, schools, climate, taxes, immigration and nuclear power.</li>
+        <li><strong>Some parties came up more than others.</strong> The chatbot’s recommendations were concentrated on a smaller group of parties. That does not prove bias, since it also depends on who used the chatbot and what they asked.</li>
+      </ul>
+
+      <p>The users chose to take part, so they do not represent Danish voters in general. You can read more in our report, <a href="https://findresearcher.sdu.dk/ws/portalfiles/portal/308769474/Danish_Elections_2026_engelsk.pdf" target="_blank" rel="noopener"><em>Danish elections 2026 in a high-choice information environment</em></a>.</p>
+
+      <h3>Would another AI have given different advice?</h3>
+      <p>With Josephine Lukito, I have since replayed the same conversations with sixteen other language models. Early results, which are not yet peer-reviewed, suggest that the choice of model does change which parties are recommended and how often. Differences between conversations were still far larger than differences between models. Users cannot see which model was chosen, so we argue that it should be tested and documented like any other editorial decision.</p>
+
+      <figure class="paper-figure">
+        <a href="/img/figures/valgchat-party-shares.svg" target="_blank" rel="noopener"><img src="/img/figures/valgchat-party-shares.svg" width="454" height="140" loading="lazy" alt="Dot plot of how large a share of recommendations each of twelve Danish parties received from sixteen replayed language models, compared with the model we used"></a>
+        <figcaption><strong>How often each party was recommended.</strong> Each dot is one of the sixteen other models, and the black line is the model we used. The more the dots spread out, the more the choice of model matters for that party. In (a), the models continue the original conversation. In (b), they build on their own earlier answers, as they would have in real use. Parties run from left to right on the political scale, except Borgernes Parti (BP), which has no score. Preliminary results.</figcaption>
+      </figure>
+
       <h2>System architecture</h2>
 
-      <p>At a high level, AI ValgChat FV26 is built as a small application stack with a few distinct layers:</p>
+      <p>At a high level, AI ValgChat FV26 was built as a small application stack with a few distinct layers:</p>
 
       <div class="stack-grid">
         <div class="stack-card">
           <h3>Flask application</h3>
-          <p>The web app handles the chat interface, session state, routing logic, guardrails, feedback handling, and recommendation flow.</p>
+          <p>The web app handled the chat interface, session state, routing logic, guardrails, feedback handling, and recommendation flow.</p>
         </div>
         <div class="stack-card">
           <h3>Open WebUI on UCloud</h3>
-          <p>The model-serving layer is accessed through an Open WebUI server running on UCloud. Model inference is served through an Ollama backend used by the Open WebUI setup.</p>
+          <p>The model-serving layer was accessed through an Open WebUI server running on UCloud. Model inference was served through an Ollama backend used by the Open WebUI setup.</p>
         </div>
         <div class="stack-card">
           <h3>Language model</h3>
-          <p>The system uses the open-source large language model <a href="https://www.openeurollm.eu/" target="_blank" rel="noopener">OpenEuroLLM-Danish</a> from the OpenEuroLLM project.</p>
+          <p>The system used the open-source large language model <a href="https://www.openeurollm.eu/" target="_blank" rel="noopener">OpenEuroLLM-Danish</a> from the OpenEuroLLM project.</p>
         </div>
       </div>
 
-      <p>In the current setup, inference runs on <strong>2 × NVIDIA A100 40GB GPUs</strong>. That is worth mentioning because it gives a more realistic sense of the compute involved in a responsive public-facing chatbot with retrieval and multi-turn dialogue.</p>
+      <p>During the election, inference ran on <strong>2 × NVIDIA A100 40GB GPUs</strong>. This gives a realistic sense of the compute involved in a responsive public-facing chatbot with retrieval and multi-turn dialogue.</p>
 
       <p>In practice, the app does not simply pass the user message directly to the model. It first decides what type of question the user is asking and how much structure the response should have, and it can route different question types through different handling paths.</p>
 
@@ -226,12 +257,12 @@
       <p>This means the system is both a public-facing tool and a way of studying the opportunities and risks of AI in democratic settings.</p>
 
       <h2>Feedback and user experience</h2>
-      <p>The interface includes lightweight response feedback so users can indicate whether a response was helpful. That feedback is useful both for evaluating the system and for understanding where the chatbot’s recommendations or explanations feel unhelpful to users.</p>
+      <p>The interface included lightweight response feedback so users could indicate whether a response was helpful. That feedback is useful both for evaluating the system and for understanding where the chatbot’s recommendations or explanations feel unhelpful to users.</p>
       <p>From a technical point of view, the interface is also designed to support multi-turn dialogue rather than only one-shot answers. That makes it possible to study how recommendation conversations evolve over time, not just what the model says in response to a single prompt.</p>
 
       <h2>Scope and limitations</h2>
-      <p>The chatbot is designed for political information and voting-advice style conversations in a Danish election context. It is not meant to replace official party materials, public debate, or independent judgement.</p>
-      <p>As with any AI system, outputs should be treated as support for reflection and orientation, not as authoritative truth.</p>
+      <p>The chatbot was designed for political information and voting-advice style conversations in a Danish election context. It was not meant to replace official party materials, public debate, or independent judgement.</p>
+      <p>As with any AI system, its outputs should be treated as support for reflection and orientation, not as authoritative truth.</p>
     </div>
   </div>
 </article>

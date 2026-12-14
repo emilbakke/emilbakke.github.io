@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,700%7cRoboto:400,400italic,700%7cRoboto+Mono">
   <script src="/js/theme.js?v=6"></script>
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=8">
 
   <link rel="canonical" href="/project/ai-imitation-news/">
   <link rel="icon" type="image/png" href="/img/icon.png">
@@ -35,8 +35,6 @@
   <meta property="og:image" content="https://emilbakke.github.io/img/tweetcard.jpg">
   <meta property="og:locale" content="en-us">
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:site" content="@emilbakke">
-  <meta property="twitter:creator" content="@emilbakke">
 
   <title>AI imitation in the news | Emil Bakkensen Johansen</title>
 
@@ -153,6 +151,11 @@
       <p>We build parallel versions of the Danish news ecosystem. In each, some human-written articles are replaced by AI rewrites of one or two other articles on the same topic. We then use text embeddings to measure how similar the articles within each topic are, and compare the result with the original, human-written news.</p>
       <p>We do this in two settings: the news as it was, where shared news agency content makes coverage fairly alike, and a more varied version without articles that rely on the news agency.</p>
 
+      <figure class="paper-figure">
+        <a href="/img/figures/imitation-worlds.webp" target="_blank" rel="noopener"><img src="/img/figures/imitation-worlds.webp" width="1502" height="1142" loading="lazy" alt="Network illustration of three news topics in simulated worlds where ten, twenty-five or fifty percent of articles are AI-generated"></a>
+        <figcaption><strong>The simulated worlds.</strong> Each circle of dots is a news topic. Red dots are human-written articles and purple dots are AI-written ones, with arrows pointing to the articles they imitate. In (a) all articles are written by humans, in (b) each AI article rewrites one other article, and in (c) it combines two.</figcaption>
+      </figure>
+
       <h2>What we find</h2>
       <ul>
         <li><strong>The effect depends on the existing coverage.</strong> With the same instructions, rewriting single articles makes coverage more diverse where it was already alike, but less diverse where it was varied.</li>
@@ -181,7 +184,7 @@
       <p>These are simulations of plausible scenarios, not predictions. The agents pick articles to imitate at random within a topic, which real newsrooms do not. We also measure how articles differ, not whether those differences are good or bad for readers.</p>
 
       <h2>Read more</h2>
-      <p>Johansen, E. B., &amp; Baumann, O. <a href="https://arxiv.org/abs/2503.16021" target="_blank" rel="noopener">AI-driven imitation can increase semantic diversity in news while omitting source information</a>. <em>arXiv</em> preprint.</p>
+      <p><strong>Johansen, E. B.</strong>, &amp; Baumann, O. <a href="https://arxiv.org/abs/2503.16021" target="_blank" rel="noopener">AI-driven imitation can increase semantic diversity in news while omitting source information</a>. <em>arXiv</em> preprint.</p>
 
     </div>
   </div>
