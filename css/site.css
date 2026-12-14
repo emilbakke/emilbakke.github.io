@@ -1,10 +1,10 @@
-/* One ink on one ground. Everything on the page is --ink at some strength. */
+/* One hue, four strengths: --strong for headings and titles, --ink for text, --quiet for details, --accent for drawings. */
 :root {
-  --ground: #14163c; --ink: #d6dbff; --quiet: #a3a9dc; --line: #3b3f78; --tone: url(#tone-dark);
+  --ground: #14163c; --strong: #fff; --ink: #c9cef0; --quiet: #969dd2; --accent: #a9b4ff; --line: #3b3f78; --tone: url(#tone-dark);
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
 }
-:root.light-theme { --ground: #f6f7fc; --ink: #1c208c; --quiet: #5358a8; --line: #c3c7e6; --tone: url(#tone-light); color-scheme: light; }
+:root.light-theme { --ground: #f6f7fc; --strong: #0b0d45; --ink: #2f3379; --quiet: #5f64a8; --accent: #2a31c4; --line: #c3c7e6; --tone: url(#tone-light); color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
@@ -60,7 +60,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 600; line-height: 1.25;
 .works li { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 10rem; gap: 0 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .works .year, .talks .year { font-variant-numeric: tabular-nums; }
 .works .t { display: block; font-size: 1.1875rem; font-weight: 500; line-height: 1.35; text-decoration-color: transparent; text-wrap: pretty; }
-.works .t:hover { text-decoration-color: currentColor; }
+.works a.t:hover { text-decoration-color: currentColor; }
 .works .by { color: var(--quiet); }
 .works .by strong { color: var(--ink); font-weight: 500; }
 .works .links { justify-content: flex-end; align-content: start; }
@@ -176,6 +176,19 @@ figcaption strong { color: var(--ink); }
   .projects.two { display: block; }
   .paper-figure a { padding: .6rem; }
 }
+
+h1, h2, h3, .lead, strong, .works .t, .works .by strong, nav .me, .toy-result, figcaption strong, footer .mail { color: var(--strong); }
+.projects svg, .top svg { color: var(--accent); }
+a { text-decoration-color: var(--accent); }
+.links a, .works .links button { color: var(--accent); }
+.pair section > ul > li, #news li a { color: var(--strong); }
+#news li { color: var(--ink); }
+.talks .year { color: var(--ink); }
+.more a, article p a, article li a { color: color-mix(in srgb, var(--strong) 65%, var(--ink)); }
+.social a { color: var(--strong); }
+.social a:hover { color: var(--accent); }
+footer { background: var(--accent); }
+footer .mail, footer .links a { color: inherit; }
 
 /* Phones: smaller type, photo first, projects as compact rows */
 @media (max-width: 760px) {
