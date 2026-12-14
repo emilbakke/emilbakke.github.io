@@ -62,7 +62,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 600; line-height: 1.25;
 .works .t { display: block; font-size: 1.1875rem; font-weight: 500; line-height: 1.35; text-decoration-color: transparent; text-wrap: pretty; }
 .works a.t:hover { text-decoration-color: currentColor; }
 .works .by { color: var(--quiet); }
-.works .by strong { color: var(--ink); font-weight: 500; }
+.works .by strong { color: inherit; font-weight: 700; }
 .works .links { justify-content: flex-end; align-content: start; }
 .works .links button { text-decoration: underline; text-decoration-color: var(--quiet); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .works .links button:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
@@ -177,7 +177,7 @@ figcaption strong { color: var(--ink); }
   .paper-figure a { padding: .6rem; }
 }
 
-h1, h2, h3, .lead, strong, .works .t, .works .by strong, nav .me, .toy-result, figcaption strong, footer .mail { color: var(--strong); }
+h1, h2, h3, .lead, strong, .works .t, nav .me, .toy-result, figcaption strong, footer .mail { color: var(--strong); }
 .projects svg, .top svg { color: var(--accent); }
 a { text-decoration-color: var(--accent); }
 .links a, .works .links button { color: var(--accent); }
