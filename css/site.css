@@ -1,10 +1,10 @@
 /* One hue, four strengths: --strong for headings and titles, --ink for text, --quiet for details, --accent for drawings. */
 :root {
-  --ground: #1b1e4c; --strong: #fff; --ink: #dfe2fa; --quiet: #b8bdea; --accent: #b4bdff; --line: #4b5090;
+  --ground: #1b1e4c; --strong: #fff; --ink: #dfe2fa; --quiet: #b8bdea; --accent: #b4bdff; --line: #4b5090; --band: #252a63;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
 }
-:root.light-theme { --ground: #f6f7fc; --strong: #0b0d45; --ink: #22265f; --quiet: #474c8f; --accent: #262cb0; --line: #c3c7e6; color-scheme: light; }
+:root.light-theme { --ground: #f6f7fc; --strong: #0b0d45; --ink: #22265f; --quiet: #474c8f; --accent: #262cb0; --line: #c3c7e6; --band: #e8eaf7; color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
@@ -245,3 +245,22 @@ footer .mail, footer .links a { color: inherit; }
 .works .year, .talks .year, .links, .toc { font-size: .875rem; }
 nav { font-size: .9rem; }
 ::selection { background: var(--accent); color: var(--ground); }
+
+/* Full-width band behind Projects; inside it, --ground is the band colour so the drawings' open shapes match */
+.band { --ground: var(--band); padding-bottom: 4.5rem; margin-top: 4.5rem; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+
+/* Each subsection in the lower part sits in its own block of colour */
+.pair { gap: 1.5rem; padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.pair > div { display: flex; flex-direction: column; gap: 1.5rem; }
+.pair section { --ground: var(--band); padding: 2rem 2.25rem 1.75rem; background: var(--band); }
+.pair section h2 { margin-bottom: 1.1rem; }
+.pair section > ul > li:last-child { padding-bottom: 0; }
+.pair section p:last-child { margin-bottom: 0; }
+footer { margin-top: 0; }
+@media (max-width: 760px) {
+  .band { padding-bottom: 2.4rem; margin-top: 2.4rem; }
+  .pair { padding-top: 2.4rem; padding-bottom: 2.4rem; }
+  .pair > div { gap: 1rem; }
+  .pair > div + div { margin-top: 1rem; }
+  .pair section { padding: 1.25rem 1.1rem 1.1rem; }
+}
