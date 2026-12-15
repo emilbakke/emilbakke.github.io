@@ -22,7 +22,7 @@
       theme.textContent = light ? 'Dark' : 'Light';
       theme.title = light ? 'Come to the dark side' : 'Join the light side';
       theme.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-      document.querySelector('meta[name="theme-color"]').content = light ? '#f6f7fc' : '#14163c';
+      document.querySelector('meta[name="theme-color"]').content = light ? '#f6f7fc' : '#1b1e4c';
     }
     theme.addEventListener('click', function () {
       root.classList.toggle('light-theme');
@@ -36,8 +36,6 @@
     window.addEventListener('scroll', stuck, { passive: true });
     stuck();
 
-    var portrait = document.querySelector('.portrait');
-    if (portrait) portrait.addEventListener('click', function () { portrait.setAttribute('aria-pressed', portrait.getAttribute('aria-pressed') !== 'true'); });
 
     var buttons = document.querySelectorAll('[data-bib]'), bib = {};
     if (!buttons.length) return;
