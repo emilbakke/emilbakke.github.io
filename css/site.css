@@ -1,10 +1,10 @@
 /* One hue, four strengths: --strong for headings and titles, --ink for text, --quiet for details, --accent for drawings. */
 :root {
-  --ground: #1b1e4c; --strong: #fff; --ink: #c9cef0; --quiet: #a0a7dc; --accent: #a9b4ff; --line: #464b8a;
+  --ground: #1b1e4c; --strong: #fff; --ink: #dfe2fa; --quiet: #b8bdea; --accent: #b4bdff; --line: #4b5090;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
 }
-:root.light-theme { --ground: #f6f7fc; --strong: #0b0d45; --ink: #2f3379; --quiet: #5f64a8; --accent: #2a31c4; --line: #c3c7e6; color-scheme: light; }
+:root.light-theme { --ground: #f6f7fc; --strong: #0b0d45; --ink: #22265f; --quiet: #474c8f; --accent: #262cb0; --line: #c3c7e6; color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); }
@@ -240,3 +240,8 @@ footer .mail, footer .links a { color: inherit; }
   .opening .portrait { width: 100px; }
   h1 { font-size: 1.75rem; }
 }
+
+.works .year, .talks .year, nav, .links, .social .cv, .toc { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.works .year, .talks .year, .links, .toc { font-size: .875rem; }
+nav { font-size: .9rem; }
+::selection { background: var(--accent); color: var(--ground); }
